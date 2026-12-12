@@ -2,14 +2,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const prompt = url.searchParams.get("prompt") ||
-      "Luna: beautiful young woman avatar, long black hair with purple highlights, violet eyes, soft smile, gothic-cute jewelry with hearts and crosses, black lace outfit, purple moody lighting, portrait, vertical 9:16, high quality, detailed";
+      "Luna: beautiful young woman avatar, long black hair with purple highlights, violet eyes, soft smile, gothic-cute jewelry with hearts and crosses, black lace outfit, purple moody lighting, portrait, high quality, detailed";
 
     try {
       const result = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
         prompt: prompt,
-        steps: 8,
-        width: 768,
-        height: 1344
+        steps: 8
       });
 
       return new Response(result.image, {
